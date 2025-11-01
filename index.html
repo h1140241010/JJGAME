@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林俊傑歌詞連連看 - 第一關：經典情歌入門</title>
+    <style>
+        /* 基本樣式 */
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1e90ff;
+            border-bottom: 3px solid #1e90ff;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: #ff4500;
+            margin-top: 5px;
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cards-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .column {
+            flex: 1;
+        }
+
+        .card {
+            background-color: #fffacd;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .card:hover:not(.matched) {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            transform: translateY(-2px);
+        }
+
+        /* 選中狀態 */
+        .card.selected-a {
+            background-color: #00bfff;
+            color: #fff;
+            border-color: #000080;
+        }
+
+        .card.selected-b {
+            background-color: #ff6347;
+            color: #fff;
+            border-color: #8b0000;
+        }
+
+        /* 配對成功 */
+        .card.matched {
+            background-color: #3cb371;
+            color: #fff;
+            border-color: #006400;
+            cursor: default;
+        }
+
+        /* 按鈕樣式 */
+        .game-button {
+            padding: 10px 30px;
+            font-size: 18px;
+            margin-top: 20px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #check-button {
+            background-color: #ff8c00;
+        }
+
+        #check-button:hover:not(:disabled) {
+            background-color: #e98000;
+        }
+
+        #next-level-button {
+            background-color: #008000; /* 綠色按鈕 */
+        }
+
+        #next-level-button:hover {
+            background-color: #006400;
+        }
+
+        #check-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* 結果區 */
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed #666;
+            border-radius: 5px;
+            text-align: center;
+            min-height: 50px;
+            font-size: 18px;
+            color: #444;
+            display: none;
+        }
+
+        .correct-message {
+            color: #008000;
+            font-weight: bold;
+        }
+        .wrong-message {
+            color: #ff0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>🎵 林俊傑歌詞連連看 - 第一關：經典情歌入門</h1>
+        <h3>💡 遊戲提示：請先點選左欄一句，再點選右欄一句，然後點擊「檢查配對」。</h3>
+
+        <div class="cards-grid">
+            <div class="column" id="column-A">
+                <h2>【前段歌詞 (A)】</h2>
+            </div>
+            <div class="column" id="column-B">
+                <h2>【後段歌詞 (B)】</h2>
+            </div>
+        </div>
+
+        <div id="button-container">
+            <button id="check-button" class="game-button">檢查配對</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // 確保每一組配對都是獨一無二的
+        const pairings = [
+            ["1. 風到這裡就是黏", "C. 黏住過客的思念", "《江南》", 0],
+            ["2. 笑著說愛讓人瘋狂", "D. 哭著說愛讓人緊張", "《修煉愛情》", 1],
+            ["3. 誰還記得是誰先說永遠的愛我", "F. 以前的一句話是我們以後的傷口", "《記得》", 2],
+            ["4. 夢為努力澆了水", "B. 愛在背後往前推", "《不為誰而作的歌》", 3],
+            ["5. 我找不到你單純的面孔", "G. 心多執著就加倍心痛", "《那些你很冒險的夢》", 4],
+            ["6. 當愛慢慢被遮住只剩下黑", "H. 距離像影子被拉拖", "《那些你很冒險的夢》", 5], // 替換為更獨特的句子
+            ["7. 忘了妳 忘了愛", "I. 有些愛 越想抽離卻越更清晰", "《背對背擁抱》", 6], 
+            ["8. 太殘忍的話我直說", "E. 卻不想懂只往反方向走", "《那些你很冒險的夢》", 7], 
+            ["9. 妳愛得放縱", "J. 我白不回天空", "《那些你很冒險的夢》", 8],
+            ["10. 還以為殉情只是古老的傳言", "A. 離愁能有多痛痛有多濃", "《江南》", 9]
+        ];
+
+        let selectedA = null;
+        let selectedB = null;
+        let matchedCount = 0;
+
+        const cardsA = pairings.map(p => ({ text: p[0], correctPairIndex: p[3] }));
+        const cardsB = pairings.map(p => ({ text: p[1], correctPairIndex: p[3] }));
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        const shuffledCardsB = [...cardsB];
+        shuffleArray(shuffledCardsB);
+
+
+        function renderCards() {
+            const columnA = document.getElementById('column-A');
+            const columnB = document.getElementById('column-B');
+
+            columnA.innerHTML = '<h2>【前段歌詞 (A)】</h2>';
+            columnB.innerHTML = '<h2>【後段歌詞 (B)】</h2>';
+
+            cardsA.forEach((cardData) => {
+                const card = createCard('A', cardData.text, cardData.correctPairIndex);
+                columnA.appendChild(card);
+            });
+
+            shuffledCardsB.forEach((cardData) => {
+                const card = createCard('B', cardData.text, cardData.correctPairIndex);
+                columnB.appendChild(card);
+            });
+        }
+
+        function createCard(type, text, pairIndex) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.textContent = text;
+            card.dataset.type = type;
+            card.dataset.pair = pairIndex;
+            card.onclick = handleCardClick;
+            return card;
+        }
+
+        function handleCardClick(event) {
+            const clickedCard = event.target;
+
+            if (clickedCard.classList.contains('matched')) {
+                return;
+            }
+
+            if (clickedCard.dataset.type === 'A') {
+                if (selectedA) selectedA.classList.remove('selected-a');
+                selectedA = clickedCard;
+                selectedA.classList.add('selected-a');
+            } else if (clickedCard.dataset.type === 'B') {
+                if (selectedB) selectedB.classList.remove('selected-b');
+                selectedB = clickedCard;
+                selectedB.classList.add('selected-b');
+            }
+        }
+
+        document.getElementById('check-button').onclick = function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+
+            if (!selectedA || !selectedB) {
+                resultDiv.className = 'wrong-message';
+                resultDiv.textContent = '❌ 請先選擇左欄和右欄各一張卡片！';
+                return;
+            }
+
+            const isCorrect = selectedA.dataset.pair === selectedB.dataset.pair;
+
+            if (isCorrect) {
+                // 配對成功
+                selectedA.classList.add('matched');
+                selectedB.classList.add('matched');
+                selectedA.classList.remove('selected-a');
+                selectedB.classList.remove('selected-b');
+                
+                const correctPairing = pairings.find(p => p[3] == selectedA.dataset.pair);
+                const songName = correctPairing ? correctPairing[2] : '未知歌曲';
+
+                resultDiv.className = 'correct-message';
+                resultDiv.textContent = `✅ 配對成功！ "${selectedA.textContent}" 正確接下一句是 "${selectedB.textContent}" (出自 ${songName})。`;
+                
+                selectedA = null;
+                selectedB = null;
+                matchedCount++;
+
+                if (matchedCount === cardsA.length) {
+                    // **[核心改動]：完成所有配對後，替換按鈕**
+                    resultDiv.textContent = '🎉 恭喜！您成功完成了林俊傑歌詞連連看第一關！點擊下方按鈕前往下一關！';
+                    
+                    const buttonContainer = document.getElementById('button-container');
+                    buttonContainer.innerHTML = `<a href="index2.html"><button id="next-level-button" class="game-button">挑戰第二關：前往 index2.html</button></a>`;
+                }
+
+            } else {
+                // 配對失敗
+                resultDiv.className = 'wrong-message';
+                resultDiv.textContent = '❌ 配對錯誤！這兩句歌詞不連貫喔。請重新選擇。';
+
+                if (selectedA) selectedA.classList.remove('selected-a');
+                if (selectedB) selectedB.classList.remove('selected-b');
+                selectedA = null;
+                selectedB = null;
+            }
+        };
+        
+        renderCards();
+    </script>
+
+</body>
+</html>

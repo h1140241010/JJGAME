@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林俊傑歌詞連連看 - 終極認證</title>
+    <style>
+        /* 證書整體風格 (紫色系不變) */
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif; /* 改用現代字體增加輕鬆感 */
+            background-color: #3f0071; 
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .certificate-container {
+            max-width: 800px;
+            min-height: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            border: 15px solid #8a2be2; 
+            border-radius: 15px;
+            background-color: #f5eefd; 
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.9); 
+            color: #333;
+            position: relative;
+        }
+
+        /* 標題與核心文字 */
+        .title {
+            font-family: 'Arial Black', sans-serif; 
+            font-size: 45px;
+            color: #4b0082;
+            margin-bottom: 5px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #ff69b4; /* 俏皮粉色 */
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff69b4;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .content {
+            font-size: 20px;
+            line-height: 2.0;
+            margin: 20px 0;
+            padding: 0 20px;
+        }
+
+        .name-area {
+            font-size: 36px;
+            font-weight: bolder;
+            color: #ff1493; 
+            margin: 20px 0 10px 0;
+            display: block;
+        }
+        
+        /* 名字輸入框 */
+        #wife-name {
+            font-size: 34px;
+            border: none;
+            background: transparent;
+            text-align: center;
+            outline: none;
+            color: #4b0082;
+            width: 350px;
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            border-bottom: 4px double #8a2be2; /* 雙線邊框更活潑 */
+            padding: 5px 0;
+        }
+
+        /* JJ 印章樣式 (紅與黑的經典搭配) */
+        .stamp {
+            position: absolute;
+            bottom: 60px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+            border: 5px solid #ff0000;
+            border-radius: 50%;
+            color: #ff0000;
+            font-family: 'Impact', sans-serif; /* 更有力的字體 */
+            font-size: 40px;
+            line-height: 110px;
+            transform: rotate(-20deg);
+            font-weight: 900;
+            opacity: 0.9;
+            letter-spacing: -5px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 簽發信息 */
+        .signature {
+            position: absolute;
+            bottom: 40px;
+            left: 50px;
+            font-size: 16px;
+            color: #666;
+            text-align: left;
+        }
+
+        .next-step {
+            margin-top: 50px;
+        }
+        
+        .home-button {
+            background-color: #008000;
+            color: white;
+            padding: 10px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .home-button:hover {
+            background-color: #006400;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="certificate-container">
+        <div class="title">🏆 俊傑超級金曲歌迷認證！</div>
+        <div class="subtitle">林俊傑 JJ LIN 發糖證書</div>
+        
+        <div class="content">
+            特此認證以下這位超強玩家，<br>
+            成功挑戰了所有**「連連看」的愛情修煉與音樂考題**，<br>
+            其對 JJ 作品的熟悉度，已達**「就算世界早已沒有我」**，<br>
+            也能背出所有歌詞的境界。
+        </div>
+
+        <div class="content" style="margin-bottom: 5px;">
+            **正式授予 JJ 家屬級榮譽稱號：**
+        </div>
+        
+        <div class="name-area">
+            **御用 Lin 氏太太**： <input type="text" id="wife-name" placeholder="請填寫尊貴的姓名">
+        </div>
+
+        <div class="content" style="margin-top: 5px; font-weight: bold; color: #ff69b4;">
+            請收好此證，從此您就可以光明正大地喊出：<br>
+            「老公的歌我全會！」
+        </div>
+
+        <div class="signature">
+            生效日期：圈圈圓圓圈圈的那一天<br>
+            頒發者：林俊傑宇宙音樂中心
+        </div>
+
+        <div class="stamp">
+            JJ
+        </div>
+    </div>
+
+    <div class="next-step">
+        <a href="index.html" class="home-button">🎉 再來一次！證明你真的學不會</a>
+    </div>
+    
+    <script>
+        // JavaScript：讓輸入框可以填寫
+        document.getElementById('wife-name').addEventListener('input', function() {
+            // 這裡可以保持空白，純粹讓用戶輸入
+        });
+    </script>
+
+</body>
+</html>
